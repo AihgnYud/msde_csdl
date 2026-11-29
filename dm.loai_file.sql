@@ -1,7 +1,48 @@
-CREATE TABLE dm.loai_file (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    ma_loai VARCHAR(50) NOT NULL UNIQUE,          -- Mã định danh (VD: DS_DE_NGHI, CCCD, QD_HUU_TRU...)
-    ten_loai NVARCHAR(200) NOT NULL,        -- Tên hiển thị (VD: Danh sách đề nghị cấp sổ BHXH)  
-    mo_ta NVARCHAR(500) NULL,               -- Mô tả chi tiết ngữ cảnh sử dụng
-    trang_thai BIT DEFAULT 1                -- 1: Đang sử dụng, 0: Ngừng sử dụng
+-- 1. Tạo Schema dm (Danh mục) nếu chưa có
+IF NOT EXISTS (SELECT * FROM sys.schemas WHERE name = N'dm')
+BEGIN
+    EXEC('CREATE SCHEMA dm');
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dm].[loai_file]') AND type in (N'U'))
+BEGIN
+   CREATE TABLE dm.loai_file (
+            [id]                    smallint IDENTITY(1,1) PRIMARY KEY,
+            [ma]         VARCHAR(50) NOT NULL UNIQUE,     -- VD: 'DSXN','CVDN',
+            [ten]        NVARCHAR(150) NOT NULL,          -- VD: N'Danh sách xác nhận', 'Công văn đề nghị'                         
+            [nhom_nv]         VARCHAR(20) NULL,--VD: BHYT_DV, BHYT_C1 là N'File về nghiệp vụ BHYT tại đơn vị', 'File nghiệp vụ BHYT tại BHXH QĐ'                         
+            [nhom_file]         VARCHAR(20) NULL,--'DINH_KEM'
+            --Cấu trúc đường dẫn quy ước: {nhom_file}_{nhom_nv}/{YYYY}/{ma_dv_c2}/dv{madv}_yyyyMMddHHmmss_v1_ma_loai_file_5kytuNgaunhien.pdf
+            --+ Với các file có mã loại thuộc nhóm DINH_KEM file đơn vị (đơn vị có mã dv là 0731) ký xác nhận thẻ BHYT thì thuộc nhóm nghiệp vụ BHYT_DV thì đường dẫn như sau:
+            -- DINH_KEM_BHYT_DV/2026/07/dv0731_20261130052050_v1_dsxn_8ztkh.pdf
+            --Trong đó v1 là số phiên bản ký số (trong danh sách có 3 người ký thì v1 là người 1 đã ký, v0 là file do phần mềm sinh ra ban đầu)
+            [trang_thai]    TINYINT NOT NULL DEFAULT 1,         -- 1: Hoạt động, 0: Khóa      
+            -- Quản lý dữ liệu hệ thống (Audit Fields)
+            [created_at]                DATETIMEOFFSET NOT NULL DEFAULT SYSDATETIMEOFFSET(),
+            [created_by]                int NULL,                              -- ID người tạo
+            [updated_at]                DATETIMEOFFSET NULL,                      -- Thời điểm sửa
+            [updated_by]                int NULL,                              -- ID người sửa
+            [deleted_at]                DATETIMEOFFSET NULL,                      -- Thời điểm xóa mềm
+            [deleted_by]                int NULL,                              -- ID người xóa mềm
+            [is_deleted]                BIT NOT NULL DEFAULT 0                   -- 0: Dùng, 1: Xóa mềm 
+        );
+END
+GO
+--SET IDENTITY_INSERT dm.loai_file ON;
+INSERT INTO dm.loai_file (
+    [ma],
+    [ten],
+    [nhom_nv],
+    [nhom_file],
+    [trang_thai]    
+)
+VALUES (
+    'DSXN',
+    N'Danh sách xác nhận thẻ BHYT',
+    'BHYT_DV',
+    'DINH_KEM',
+    1    
 );
+--SET IDENTITY_INSERT dm.loai_file OFF;
+GO

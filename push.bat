@@ -3,7 +3,7 @@ echo === THUC HIEN DAY LEN GIT ===
 git pull
 git add .
 git status
-git commit -m "Them bang danh muc ngoai le va hs ngoai le"
+git commit -m "Bo sung bang dm.loai_file"
 git push
 
 echo === THUC HIEN HOAN TAT ===
