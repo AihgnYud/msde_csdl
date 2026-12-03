@@ -90,3 +90,20 @@ WHERE ma IN ('TN', 'TV');
 UPDATE dm.doi_tuong
 SET is_hssv = 1
 WHERE ma IN ('LS', 'SV', 'HS', 'XK', 'DB');
+--04/12/2026 xử lý bảng dm đối tượng-> Đồng bộ lên produc các lệnh này
+-- Thiết lập để trên form không cho người dùng chọn nhập vào các loại mã đối tượng này
+ update d set trang_thai=0 from dm.doi_tuong d where ma='HVQS' or ma='CNVCQP' or ma='TV' or ma='TN'
+
+ alter table dm.doi_tuong add is_co_cap_bac bit default 0
+ --Đối tượng anò có cấp bậc thì khi chọn đối tượng mới enable combobox nhập cấp bậc, đối tượng khác thì disable
+ --Đối tượng nào có cấp bậc thì bắt buộc phải nhập ngày nhập ngũ, nên xây thành bộ quy tắc riêng để xử lý
+ --Với cả tình huống người dùng import từ excel hoặc check dữ liệu chuẩn trước khi thực hiện nghiệp vụ quan trọng 
+ -- như là cấp thẻ BHYT
+ UPDATE dm.doi_tuong
+SET is_co_cap_bac = 1
+WHERE ma IN ('SQ', 'QNCN', 'BS', 'HV', 'SQDB');
+
+UPDATE dm.doi_tuong
+SET is_co_cap_bac = 0
+WHERE ma not IN ('SQ', 'QNCN', 'BS', 'HV', 'SQDB');
+

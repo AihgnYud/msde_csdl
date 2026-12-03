@@ -10,13 +10,18 @@ BEGIN
    CREATE TABLE dm.loai_file (
             [id]                    smallint IDENTITY(1,1) PRIMARY KEY,
             [ma]         VARCHAR(50) NOT NULL UNIQUE,     -- VD: 'DSXN','CVDN',
-            [ten]        NVARCHAR(150) NOT NULL,          -- VD: N'Danh sách xác nhận', 'Công văn đề nghị'                         
-            [nhom_nv]         VARCHAR(20) NULL,--VD: BHYT_DV, BHYT_C1 là N'File về nghiệp vụ BHYT tại đơn vị', 'File nghiệp vụ BHYT tại BHXH QĐ'                         
+            [ten]        NVARCHAR(150) NOT NULL,          -- VD: N'Danh sách xác nhận',
+            --'Công văn đề nghị'                         
+            [nhom_nv]         VARCHAR(20) NULL,--VD: BHYT_DV, BHYT_C1 
+            --là N'File về nghiệp vụ BHYT tại đơn vị', 'File nghiệp vụ BHYT tại BHXH QĐ'                         
             [nhom_file]         VARCHAR(20) NULL,--'DINH_KEM'
-            --Cấu trúc đường dẫn quy ước: {nhom_file}_{nhom_nv}/{YYYY}/{ma_dv_c2}/dv{madv}_yyyyMMddHHmmss_v1_ma_loai_file_5kytuNgaunhien.pdf
-            --+ Với các file có mã loại thuộc nhóm DINH_KEM file đơn vị (đơn vị có mã dv là 0731) ký xác nhận thẻ BHYT thì thuộc nhóm nghiệp vụ BHYT_DV thì đường dẫn như sau:
+            --Cấu trúc đường dẫn quy ước: 
+            --{nhom_file}_{nhom_nv}/{YYYY}/{ma_dv_c2}/dv{madv}_yyyyMMddHHmmss_v1_ma_loai_file_5kytuNgaunhien.pdf
+            --+ Với các file có mã loại thuộc nhóm DINH_KEM file đơn vị (đơn vị có mã dv là 0731)
+            --ký xác nhận thẻ BHYT thì thuộc nhóm nghiệp vụ BHYT_DV thì đường dẫn như sau:
             -- DINH_KEM_BHYT_DV/2026/07/dv0731_20261130052050_v1_dsxn_8ztkh.pdf
-            --Trong đó v1 là số phiên bản ký số (trong danh sách có 3 người ký thì v1 là người 1 đã ký, v0 là file do phần mềm sinh ra ban đầu)
+            --Trong đó v1 là số phiên bản ký số (trong danh sách có 3 người ký thì v1 là người 1 đã ký
+            --, v0 là file do phần mềm sinh ra ban đầu)
             [trang_thai]    TINYINT NOT NULL DEFAULT 1,         -- 1: Hoạt động, 0: Khóa      
             -- Quản lý dữ liệu hệ thống (Audit Fields)
             [created_at]                DATETIMEOFFSET NOT NULL DEFAULT SYSDATETIMEOFFSET(),
