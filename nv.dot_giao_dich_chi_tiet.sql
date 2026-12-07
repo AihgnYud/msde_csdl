@@ -10,7 +10,7 @@ BEGIN
     CREATE TABLE [nv].[dot_giao_dich_chi_tiet] (
         [id]              BIGINT IDENTITY(1,1) NOT NULL CONSTRAINT [PK_nv_dgd_chi_tiet] PRIMARY KEY,
         [dot_giao_dich_id] BIGINT NOT NULL,                -- ID đợt giao dịch
-        [ho_so_id]        BIGINT NOT NULL,                -- ID hồ sơ ở bảng hồ sơ gốc
+         doi_tuong_id bigint not null,              -- ID hồ sơ ở bảng hồ sơ gốc
 
         -- Kết quả xử lý của hồ sơ trong đợt này
         -- Quy ước: 1 = Chờ xử lý/Hiệu lực, 2 = Từ chối, 3 = Chấp nhận/Duyệt, 4 = Trả lại
