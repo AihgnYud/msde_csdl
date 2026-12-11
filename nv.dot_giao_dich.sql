@@ -24,6 +24,7 @@ BEGIN
     [loai_lien_ket_dich] TINYINT NULL, -- 1: Chuyển cấp/tạo đợt mới, 2: Gộp đợt
     [so_hs]         INT NOT NULL DEFAULT 0,--Số hồ sơ của đợt giao dịch
     [so_file]               INT NOT NULL DEFAULT 0,           -- Tổng số file đính kèm đang hiệu lực của đợt
+    nhom_doi_tuong TINYINT NULL, -- 1 _QN, 2 thân nhân, 3 SV
 
     -- Các mốc thời gian & người thao tác
     [nguoi_tao_id]          int NOT NULL, -- Người tạo

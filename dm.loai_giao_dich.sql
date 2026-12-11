@@ -12,6 +12,9 @@ BEGIN
             [ma]         VARCHAR(20) NOT NULL UNIQUE,     -- Khớp với nhóm_nv VD: BHYT_DV, BHYT_C1 , BHYT_CAP (cấp thẻ bhyt), BHYT_GIAHAN, BHXH_DH 
             [ten]        NVARCHAR(150) NOT NULL,          -- VD:  --là N'Nghiệp vụ BHYT tại đơn vị', 'Nghiệp vụ BHYT tại BHXH QĐ'                                     
             [thu_tu_hien_thi] TINYINT NOT NULL DEFAULT (0),-- Thứ tự hiển thị trên giao diện
+            -- Nhóm 'BHXH', 'BHYT' để liên kết với bảng ht.cau_hinh_luong_gd (cấu hình luồng giao dịch, 
+            --xem luồng nào tuần tự, luồng nào từ cấp 3 được lên cấp 1)
+            [nhom] VARCHAR(20) NOT NULL,
             [trang_thai]    TINYINT NOT NULL DEFAULT 1,         -- 1: Hoạt động, 0: Khóa      
             -- Quản lý dữ liệu hệ thống (Audit Fields)
             [created_at]                DATETIMEOFFSET NOT NULL DEFAULT SYSDATETIMEOFFSET(),
